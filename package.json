@@ -1,0 +1,12 @@
+{
+  "name": "yap-render-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Manifest V3 Chrome/Edge extension: live speech-to-Indian Sign Language avatar in a Document Picture-in-Picture window.",
+  "scripts": {
+    "icons": "node scripts/make-icons.mjs",
+    "sync-core": "node scripts/sync-core.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}

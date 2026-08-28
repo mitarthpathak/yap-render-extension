@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>Yap &amp; Render</title>
+  </head>
+  <body>
+    <div class="head">
+      <div>
+        <h1>Yap &amp; Render</h1>
+        <div class="sub">Speech → Indian Sign Language</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="card" id="settingsCard">
+      <div class="field">
+        <label>Audio source</label>
+        <div class="segmented" id="audioSource">
+          <button data-value="mic">🎙 Microphone</button>
+          <button data-value="tab">🔊 Tab audio</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Sign speed · <span id="speedVal">1×</span></label>
+        <input type="range" id="signSpeed" min="0.5" max="3" step="0.25" />
+      </div>
+
+      <div class="field">
+        <label>Avatar</label>
+        <select id="avatarModel">
+          <option value="default">Default (YBot)</option>
+          <option value="human">Human</option>
+        </select>
+      </div>
+
+      <div class="field checkline">
+        <input type="checkbox" id="captions" />
+        <label for="captions">Show live captions</label>
+      </div>
+      <div class="field checkline">
+        <input type="checkbox" id="autoOpenPip" />
+        <label for="autoOpenPip">Open sign window automatically</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="field">
+        <button class="action" id="grantMic">Grant microphone access</button>
+        <div class="status" id="micStatus"></div>
+      </div>
+      <details>
+        <summary>Tab-audio speech-to-text endpoint (optional)</summary>
+        <div class="field" style="margin-top:8px">
+          <input type="text" id="sttEndpoint" placeholder="https://…/api/transcribe" />
+          <div class="hint">Tab audio is transcribed <strong>on your device</strong> (Whisper, ~50&nbsp;MB downloaded once on first use). Only set this to offload transcription to your own Whisper-compatible endpoint (multipart audio → <code>{ text }</code>).</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="status" id="status"></div>
+    <div class="hint">Hotkeys — toggle: Alt+Shift+Y · pause: Alt+Shift+P · mute: Alt+Shift+M</div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

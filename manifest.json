@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "Yap & Render — ISL Interpreter",
+  "version": "0.1.0",
+  "description": "Turn speech on any tab into Indian Sign Language, rendered by a 3D avatar in an always-on-top Picture-in-Picture window.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "src/assets/icons/icon16.png",
+    "32": "src/assets/icons/icon32.png",
+    "48": "src/assets/icons/icon48.png",
+    "128": "src/assets/icons/icon128.png"
+  },
+  "permissions": ["activeTab", "scripting", "storage", "tabCapture", "offscreen"],
+  "host_permissions": [
+    "https://huggingface.co/*",
+    "https://*.huggingface.co/*",
+    "https://*.hf.co/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Yap & Render",
+    "default_icon": {
+      "16": "src/assets/icons/icon16.png",
+      "32": "src/assets/icons/icon32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/content.js"],
+      "css": ["src/content/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-active": {
+      "suggested_key": { "default": "Alt+Shift+Y" },
+      "description": "Toggle Yap & Render on the current tab"
+    },
+    "toggle-pause": {
+      "suggested_key": { "default": "Alt+Shift+P" },
+      "description": "Pause / resume signing"
+    },
+    "toggle-mute": {
+      "suggested_key": { "default": "Alt+Shift+M" },
+      "description": "Mute / unmute audio input"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/pip/*",
+        "src/core/*",
+        "src/common/*",
+        "src/vendor/*",
+        "src/assets/*"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

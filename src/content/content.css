@@ -1,0 +1,52 @@
+.yr-launcher {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483646;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px 9px 11px;
+  border-radius: 999px;
+  background: #14151a;
+  color: #f5f1e9;
+  font: 600 13px/1 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.yr-launcher:hover { transform: translateY(-1px); background: #1c1d24; }
+.yr-launcher:active { transform: translateY(0); }
+
+.yr-launcher__mark {
+  display: inline-flex;
+  color: #ef714f;
+}
+
+.yr-launcher--active .yr-launcher__mark { color: #6ee7a8; }
+
+.yr-launcher--active {
+  background: #16211b;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(110, 231, 168, 0.25) inset;
+}
+
+.yr-launcher--flash { background: #3a2318; }
+
+.yr-launcher__label { letter-spacing: 0.01em; }
+
+.yr-launcher__close {
+  margin-left: 2px;
+  padding: 0 4px;
+  font-size: 15px;
+  line-height: 1;
+  opacity: 0.45;
+  border-radius: 6px;
+}
+.yr-launcher__close:hover { opacity: 1; background: rgba(255, 255, 255, 0.12); }
+
+@media (prefers-reduced-motion: reduce) {
+  .yr-launcher { transition: none; }
+}
